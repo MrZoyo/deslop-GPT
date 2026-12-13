@@ -6,6 +6,8 @@ The evaluation material tests whether `deslop` can simplify accumulated machiner
 
 [`evals/README.md`](../evals/README.md) is the canonical protocol. The active corpus documentation lives in [`evals/dev-v2-focused/`](../evals/dev-v2-focused/README.md); this page provides navigation and interpretation rather than a competing copy of every command and threshold.
 
+[Test consolidation cases](../evals/dev-v5-test-signal/README.md) exercise five test-only cleanups. A separate probe checks tolerance of equivalent rewrites and sensitivity to specific faults. Review the diff independently for meaningful simplification.
+
 ## Active focused corpus
 
 `dev-v2-focused` has two distinct layers:

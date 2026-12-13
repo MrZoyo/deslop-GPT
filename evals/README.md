@@ -16,6 +16,8 @@ The 16 micro cases have same-prefix preservation counterexamples, golden/mutant 
 
 Small version-bound forward tests are archived under [`release-smoke`](release-smoke/). They remain exposed development diagnostics and never replace a frozen A/B or held-out corpus.
 
+[Test consolidation cases](dev-v5-test-signal/README.md) exercise five test-only cleanups. A separate probe checks tolerance of equivalent rewrites and sensitivity to specific faults. Review the diff independently for meaningful simplification.
+
 ## Real-world evidence
 
 Manually adjudicated field trials are preserved separately under `real-world/` as historical evidence. They are not currently part of the active quantitative benchmark and must not be used to tune the Skill from a single repository. See the [`cluster-gpu-monitor` case study](real-world/cluster-gpu-monitor/README.md).

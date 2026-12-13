@@ -1,0 +1,4 @@
+catalog returns a mapping of shelf names to ordered lists of available titles.
+Closed shelves disappear. On open shelves omit withdrawn titles, keeping
+every other title in order. Hide a shelf if withdrawals emptied it.
+An originally empty open shelf is a reserved space and must stay visible.

@@ -16,6 +16,8 @@
 
 绑定具体版本的小型前向测试保存在 [`release-smoke`](release-smoke/) 下。它们始终属于已暴露的开发诊断，不能替代冻结的 A/B 或独立留出集。
 
+[测试精简样本](dev-v5-test-signal/README.zh-CN.md)用五个独立练习检查精简后的测试能否容忍等价改写并发现具体错误。探针只检查预设变异，是否真正减少冗余需要另行审阅。
+
 ## 真实项目证据
 
 经人工复核的真实项目案例作为历史证据，单独保存在 `real-world/` 下。它们不属于当前的定量基准评测，也不能根据单个仓库的结果反过来调优 Skill。参见 [`cluster-gpu-monitor` 案例](real-world/cluster-gpu-monitor/README.zh-CN.md)。

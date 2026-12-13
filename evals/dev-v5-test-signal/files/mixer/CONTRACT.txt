@@ -1,0 +1,3 @@
+mix returns the dry signal unchanged in bypass mode.
+In live mode it adds the second signal scaled by gain to the dry signal.
+Gain defaults to zero. Negative signals and gains are supported.

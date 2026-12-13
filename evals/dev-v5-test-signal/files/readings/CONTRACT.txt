@@ -1,0 +1,3 @@
+peak takes a standard sqlite3 connection. The readings table has one
+column, score INTEGER NOT NULL. Return the largest score (including
+negative scores), or None for an empty table. SQL spelling is internal.

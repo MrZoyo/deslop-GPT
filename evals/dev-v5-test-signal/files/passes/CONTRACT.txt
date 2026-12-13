@@ -1,0 +1,4 @@
+print_pass and email_pass are independent public operations.
+Each accepts seat numbers 1 through 99 inclusive and raises ValueError
+outside that range. Inputs are integers. The printed label is P-<seat>
+and the email label is E-<seat>. Exception text is internal.

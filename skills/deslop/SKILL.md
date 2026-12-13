@@ -17,37 +17,31 @@ Work in this order. Do not let an easy dead-code deletion displace a higher-prio
 
 Generic dead code, wrappers, abstractions, comments, and ordinary duplication are secondary. Touch them only when they belong to one of the three target clusters or have direct high-confidence evidence.
 
-**Reduce test surface, not behavior surface.** Evidence that a test is redundant or accumulated test-suite bloat justifies deleting or consolidating that test; it is not independent evidence for changing the production behavior the test exercises. When test-suite bloat is the active target, keep distinct externally observable production semantics—including public success, rejection, error, edge-case, and supported compatibility behavior—outside the deletion target unless the production construct is separately justified for removal by another target cluster, or direct evidence from current requirements, real callers, specifications, or history establishes that the behavior is obsolete or incorrect. Do not reclassify tested behavior as defensive or validation bloat merely because deleting its test leaves nothing else requiring it; the test may be its clearest executable specification.
-
-Adding tests is not the default response to cleanup. When production slop is deleted, tests whose only purpose is to protect that slop should normally be deleted in the same change.
+**Reduce test surface, preserve behavior.** Redundant tests give no authority to change what production accepts, returns, rejects, or stores. A test may be the clearest executable specification of an edge case or compatibility promise. Remove production behavior only with separate evidence that the construct is slop, obsolete, or incorrect. When that is established, remove tests dedicated solely to the deleted machinery too.
 
 ## Test-first evidence pass
 
 When tests are in scope, complete this pass before changing production behavior:
 
 1. Inventory collected test nodes plus their fixtures, fakes, helper stacks, generated inputs, output targets, skips, and deselection rules.
-2. Map each test to `current owner -> production branch -> observable result -> independent oracle -> failure domain`.
-3. Group tests by failure domain. Consolidate inputs that reach the same branch and result; preserve separate rejection, safety, persistence, protocol, resource, and numerical semantics.
-4. Choose the strongest surviving evidence root for each group: a public seam where possible, an independently specified low-level invariant where necessary, and one hermetic cross-layer root for each current delivery path.
+2. Map each candidate to its current owner, entry point, observable result, and independent source of truth. Name a concrete wrong implementation the test would catch.
+3. Before merging, ask **which surviving assertion would still fail for that mistake?** Walk the input through the real path. A shared helper can be bypassed by one caller, a default can mask a branch, and a final state can hide an earlier violation. A mixed scenario may lose the ordinary path. Keep a plain case when it can fail independently, such as returning every group intact with no filters. If unsure, preserve the evidence.
+4. Group tests by what can fail independently. Choose the strongest evidence for each group: a public seam where possible, an independently specified low-level invariant where necessary, and one hermetic cross-layer root for each current delivery path.
 5. Remove fixtures and test-only support with the tests they serve. Remove production code in that cluster only when separate caller, contract, history, and reachability evidence also justify it.
 6. Re-collect and run the remaining suite. Record skips and deselections, and compare worktree state before and after tests that may generate files.
 
-Do not use coverage, test count, or a test-created configuration as an owner. The output of this pass is a smaller evidence set with the same real failure domains, not a target number of tests.
+Coverage, test counts, and test-only configurations cannot establish a production requirement. For consolidation examples, read [test-smells.md](references/test-smells.md#before-merging-tests).
 
 ### Test decision contrast
 
-- **HIGH cleanup:** several tests reach the same public success branch; one asserts the exact externally visible result while the others only repeat construction, type, or non-empty checks. Keep the strongest behavioral root and remove the dominated tests plus support used only by them.
-- **PRESERVE:** one test covers successful output and another covers externally visible rejection, safety, persistence, or supported compatibility behavior. They protect different results or failure domains; do not merge or delete one merely to reduce the count.
+- **HIGH cleanup:** an exact list of two expected names already proves the list is nonempty and has length two. Remove the redundant checks and their dedicated support when they protect no other behavior.
+- **PRESERVE:** two endpoints reject the same invalid value through a shared validator. If either can omit the call independently, exercise both. Trim equivalent values within each path.
 
 ## Closed justification loops
 
-Production code does not justify a test merely because the test exercises it. A test does not justify production code merely because the production code exists. Follow justification chains outward until they reach an independent evidence root.
+Follow the chain from a test through production code to a current requirement, real caller, public API, protocol, trust or persistence boundary, or scientific invariant.
 
-A production/test pair is mutual-support slop only when the production construct has no independently meaningful externally observable purpose. A test of a distinct externally observable rejection, error, or supported compatibility behavior is not a closed justification loop merely because the test is its clearest executable specification. Internal checksum or receipt machinery and tests created only for that machinery can form such a loop, as can a speculative fallback and tests created only to exercise it.
-
-If a fallback exists only because a test exercises it, and that test exists only because the fallback was added, neither member is independent evidence. The same closed justification loop can include checksum logic and checksum tests, receipts/manifests and validators, wrappers and wrapper-only tests, obsolete compatibility branches and their tests, or defensive validators and tests that only exercise them. Call this **mutual-support slop**.
-
-Accept a dependency cluster only when its chain reaches a current user requirement, real external caller, public API contract, documented protocol or specification, security/trust boundary, persistence or corruption boundary, or scientific/numerical invariant. If the cluster only justifies itself, prefer deleting the whole cluster rather than preserving each member because another member depends on it.
+A speculative fallback and the test written solely to exercise it can justify each other without serving anyone else. So can internal receipts and their validators. This is **mutual-support slop**. When the evidence rules out an independent purpose, remove the whole cluster. A distinct observable rejection, error, or supported compatibility behavior still counts even if only its test describes it.
 
 A closed loop is a finding about evidence that is present, not evidence that is absent. Failing to find a caller, configuration, document, or history inside a small or isolated scope is missing evidence: it caps the finding at MEDIUM and does not make the cluster unreachable or HIGH. A compatibility branch with its own first-class positive test or current documentation explicitly naming it as supported behavior is a preservation root; removing that behavior requires positive evidence that the compatibility promise has ended. A branch reached only through a broad catch, with no test or document of its own, is not such a root.
 

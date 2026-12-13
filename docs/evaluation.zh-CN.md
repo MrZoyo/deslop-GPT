@@ -6,6 +6,8 @@
 
 完整的评测规则以 [`evals/README.zh-CN.md`](../evals/README.zh-CN.md) 为准。当前评测集的详细说明位于 [`evals/dev-v2-focused/`](../evals/dev-v2-focused/README.zh-CN.md)；本页只提供入口和解读指南，不再复制其中的全部命令与阈值。
 
+[测试精简样本](../evals/dev-v5-test-signal/README.zh-CN.md)用五个独立练习检查精简后的测试能否容忍等价改写并发现具体错误。探针只检查预设变异，是否真正减少冗余需要另行审阅。
+
 ## 当前专项评测集
 
 `dev-v2-focused` 分为两个互不混算的层级：

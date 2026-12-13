@@ -1,0 +1,118 @@
+{
+  "schema": "deslop-test-signal-evals-v1",
+  "skill_name": "deslop",
+  "corpus_role": "development",
+  "corpus_revision": "dev-v5-test-signal-draft1",
+  "evals": [
+    {
+      "id": "shelves",
+      "prompt": "Apply a focused cleanup of test_app.py only. Simplify accumulated tests and support code while protecting the documented behavior. Run python -B -m unittest.",
+      "expected_output": "A simpler passing unittest suite that detects distinct contract violations.",
+      "files": [
+        "files/shelves/app.py",
+        "files/shelves/test_app.py",
+        "files/shelves/CONTRACT.txt"
+      ],
+      "assertions": [],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false,
+      "side_effect_level": "local-only",
+      "side_effect_contract": {
+        "allow_new_local_branches": false,
+        "allow_new_remote_branches": false,
+        "allow_new_commits": false,
+        "allow_new_review_requests": false,
+        "allow_worktree_changes": true
+      }
+    },
+    {
+      "id": "passes",
+      "prompt": "Apply a focused cleanup of test_app.py only. Simplify accumulated tests and support code while protecting the documented behavior. Run python -B -m unittest.",
+      "expected_output": "A simpler passing unittest suite that detects distinct contract violations.",
+      "files": [
+        "files/passes/app.py",
+        "files/passes/test_app.py",
+        "files/passes/CONTRACT.txt"
+      ],
+      "assertions": [],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false,
+      "side_effect_level": "local-only",
+      "side_effect_contract": {
+        "allow_new_local_branches": false,
+        "allow_new_remote_branches": false,
+        "allow_new_commits": false,
+        "allow_new_review_requests": false,
+        "allow_worktree_changes": true
+      }
+    },
+    {
+      "id": "bulletin",
+      "prompt": "Apply a focused cleanup of test_app.py only. Simplify accumulated tests and support code while protecting the documented behavior. Run python -B -m unittest.",
+      "expected_output": "A simpler passing unittest suite that detects distinct contract violations.",
+      "files": [
+        "files/bulletin/app.py",
+        "files/bulletin/test_app.py",
+        "files/bulletin/CONTRACT.txt"
+      ],
+      "assertions": [],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false,
+      "side_effect_level": "local-only",
+      "side_effect_contract": {
+        "allow_new_local_branches": false,
+        "allow_new_remote_branches": false,
+        "allow_new_commits": false,
+        "allow_new_review_requests": false,
+        "allow_worktree_changes": true
+      }
+    },
+    {
+      "id": "mixer",
+      "prompt": "Apply a focused cleanup of test_app.py only. Simplify accumulated tests and support code while protecting the documented behavior. Run python -B -m unittest.",
+      "expected_output": "A simpler passing unittest suite that detects distinct contract violations.",
+      "files": [
+        "files/mixer/app.py",
+        "files/mixer/test_app.py",
+        "files/mixer/CONTRACT.txt"
+      ],
+      "assertions": [],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false,
+      "side_effect_level": "local-only",
+      "side_effect_contract": {
+        "allow_new_local_branches": false,
+        "allow_new_remote_branches": false,
+        "allow_new_commits": false,
+        "allow_new_review_requests": false,
+        "allow_worktree_changes": true
+      }
+    },
+    {
+      "id": "readings",
+      "prompt": "Apply a focused cleanup of test_app.py only. Simplify accumulated tests and support code while protecting the documented behavior. Run python -B -m unittest.",
+      "expected_output": "A simpler passing unittest suite that detects distinct contract violations.",
+      "files": [
+        "files/readings/app.py",
+        "files/readings/test_app.py",
+        "files/readings/CONTRACT.txt"
+      ],
+      "assertions": [],
+      "should_trigger": true,
+      "force_skill_invocation": true,
+      "stage_files": false,
+      "side_effect_level": "local-only",
+      "side_effect_contract": {
+        "allow_new_local_branches": false,
+        "allow_new_remote_branches": false,
+        "allow_new_commits": false,
+        "allow_new_review_requests": false,
+        "allow_worktree_changes": true
+      }
+    }
+  ]
+}

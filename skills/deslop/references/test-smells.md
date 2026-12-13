@@ -60,21 +60,19 @@ One test dominates another only when it protects the same owner, branch, result,
 
 Apply the [closed-loop evidence rules](../SKILL.md#closed-justification-loops) and [confidence gate](../SKILL.md#confidence-and-apply-behavior). Trace test -> production branch -> reason -> independent evidence root. Resolve whether the test records a distinct supported contract or merely repeats the implementation's assumptions. An unsuccessful search alone does not establish a closed loop. Delete the pair only after its lack of an independent purpose is established.
 
-## Keep or delete
+## Before merging tests
 
-For every test, answer:
+Name the mistake each candidate detects. Try to make it invisible to the proposed survivor. Reason through the example first. No mutation framework is required.
 
-1. What distinct behavior or plausible regression does it protect?
-2. Would it fail if that behavior regressed?
-3. Is the oracle independent from the implementation and its support machinery?
-4. Is stronger coverage already present?
-5. Does it observe a public or meaningful boundary?
-6. Would a harmless refactor break it while behavior stayed identical?
-7. Was it added only after a local correction, without a new failure mode?
+| Candidate | What can go wrong | Smallest useful check |
+| --- | --- | --- |
+| Repeated input table | Different spellings hit one guard, but a second entry point can skip it entirely | Keep a representative per independently wired path and per distinct boundary. Make all unrelated arguments valid. |
+| Several single-item fixtures | One exclusion hides another, or a filter returns only the first match | Combine independent conditions in one readable input. Keep multiple survivors at each meaningful level. Retain a separate unfiltered example if the mixed input cannot expose a broken pass-through. Distinguish originally empty from emptied by filtering when the contract does. |
+| Equal outputs under different settings | A zero weight or disabled gate erases the difference the test claims to measure | Retain a meaningful neutral case. Exercise the active path with a discriminating input and an independently known result. |
+| Fake records both events and payloads | Two lists mirror the same call, or the event omits the recipient or content | Drop duplicate bookkeeping. Keep the actual payload and any required ordering or independently read state. A fake that returns the answer for every query cannot test selection. |
+| Several checks around a write | Early publication followed by rollback passes a final-state check | Observe what a reader sees during the failing operation as well as after recovery. Keep the previous value distinguishable from the new one. |
 
-Delete or consolidate when no distinct regression remains. Preserve separate tests for distinct contracts, failure semantics, security properties, persistence/transaction behavior, concurrency, supported compatibility, resource limits, scientific invariants, known numerical results, and real prior regressions.
-
-Do not optimize for test count, assertion count, branch coverage, or line coverage. A smaller suite with independent signal is better than a larger suite that merely documents its own implementation.
+Merge scenarios only when their setup and effects are independent. If the combined test needs its own interpreter or obscures which outcome failed, keep separate examples. A smaller node count alone proves nothing.
 
 ## Retire fixtures by behavior
 

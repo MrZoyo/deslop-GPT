@@ -1,0 +1,4 @@
+publish sends the exact draft to review. During review readers must
+still see the previous edition. A review error propagates and leaves
+the old edition intact. On success the draft becomes the current edition.
+The public reader is read(). Drafts and editions are strings.
