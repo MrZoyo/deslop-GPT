@@ -12,7 +12,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/MrZoyo/deslop-GPT.git",
-        "ref": "v0.3.5"
+        "ref": "v0.3.5",
+        "sha": "eefa3b4d577b6990e1dc854d43bc3c3c5cacca64"
       },
       "description": "Audit or apply test-first, evidence-backed cleanup for accumulated test, verification, and fallback bloat."
     }
