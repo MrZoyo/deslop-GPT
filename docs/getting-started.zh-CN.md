@@ -6,17 +6,17 @@
 
 ## 安装
 
-### Codex：安装已发布的独立版 Skill（v0.3.5）
+### Codex：安装已发布的独立版 Skill（v0.4.0）
 
 OpenAI 的 [Codex Skills 文档](https://developers.openai.com/codex/skills/)说明，`$skill-installer` 既可以安装推荐的 Skill，也可以从其他仓库下载安装。把本仓库的 Skill 地址交给它即可：
 
 ```text
 $skill-installer
 请从以下地址安装 Skill：
-https://github.com/MrZoyo/deslop-GPT/tree/v0.3.5/skills/deslop
+https://github.com/MrZoyo/deslop-GPT/tree/v0.4.0/skills/deslop
 ```
 
-v0.3.5 实际安装的内容只有 [`skills/deslop/`](../skills/deslop/)，不包括评测集或项目文档。Codex 和 Claude Code 加载同一份 Skill。该补丁说明合并测试时应保留哪些断言。旧版本仍保留在各自的固定标签下。
+v0.4.0 实际安装的内容只有 [`skills/deslop/`](../skills/deslop/)，不包括评测集或项目文档。Codex 和 Claude Code 加载同一份 Skill。本版新增 `review` 和 `gate`。旧版本仍保留在各自的固定标签下。
 
 目前随 Codex 提供的 `$skill-installer` 会把下载的 Skill 放在安装器管理的目录中，默认是 `$CODEX_HOME/skills`（通常为 `~/.codex/skills`）。这只是安装器当前的实现方式，并不表示该路径是长期不变的公开约定。下文使用的 `$HOME/.agents/skills` 则是官方文档列出的用户级 Skill 加载目录，也便于直接检查其中内容。
 
@@ -25,7 +25,7 @@ v0.3.5 实际安装的内容只有 [`skills/deslop/`](../skills/deslop/)，不�
 Codex 从 `$HOME/.agents/skills` 加载个人 Skill，Claude Code 使用 `$HOME/.claude/skills`。符号链接便于复查源码，但安装后应按下文确认宿主发现结果。先把项目克隆到这两个加载目录之外，再按需创建链接：
 
 ```bash
-git clone --branch v0.3.5 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
+git clone --branch v0.4.0 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
 mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills"
 ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.agents/skills/deslop"
 ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.claude/skills/deslop"
@@ -50,7 +50,7 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.claude/skills/deslop
 /deslop:deslop audit
 ```
 
-插件市场目录跟随 `main`，通过明确的 HTTPS Git source 固定到 `v0.3.5` 标签，保证开发分支后续变化不会改变已发布的 payload。Claude Code 用 manifest 版本号判断更新，因此发布新 Plugin 时必须同步提升版本号和目录引用。
+插件市场目录跟随 `main`，通过明确的 HTTPS Git source 固定到 `v0.4.0` 标签，保证开发分支后续变化不会改变已发布的 payload。Claude Code 用 manifest 版本号判断更新，因此发布新 Plugin 时必须同步提升版本号和目录引用。
 
 在本地开发 Plugin 时，可以从本仓库启动 Claude Code：
 
@@ -60,16 +60,16 @@ claude --plugin-dir .
 
 这样无需安装，就能以 `/deslop:deslop` 命令加载同一个 [`skills/deslop/`](../skills/deslop/) 目录。
 
-### 从 v0.3.4 或更早版本升级
+### 从 v0.2.x 或 v0.3.x 升级
 
-v0.3.5 更新了 Skill 运行规则，但 `skills/deslop/` 路径没有变化。如果符号链接指向本地源码仓库，只需把该仓库切换到 v0.3.5 标签，链接本身不用改。通过 Codex 安装器下载的副本，应使用上方的 v0.3.5 地址重新安装。已经安装 Claude Code Plugin 的用户可运行 `claude plugin update deslop@deslop`，然后重启 Claude Code。更早版本也可以用同样方式直接升级。
+v0.4.0 更新了 Skill 运行规则，但 `skills/deslop/` 路径没有变化。如果符号链接指向本地源码仓库，只需把该仓库切换到 v0.4.0 标签，链接本身不用改。通过 Codex 安装器下载的副本，应使用上方的 v0.4.0 地址重新安装。已经安装 Claude Code Plugin 的用户可运行 `claude plugin update deslop@deslop`，然后重启 Claude Code。v0.1.0 用户请按下节说明迁移安装路径。
 
 ### 从 v0.1.0 升级
 
 安装器不会自动适配 Git 仓库中的目录改名，因此需要从新地址重新安装：
 
 ```text
-https://github.com/MrZoyo/deslop-GPT/tree/v0.3.5/skills/deslop
+https://github.com/MrZoyo/deslop-GPT/tree/v0.4.0/skills/deslop
 ```
 
 旧的 v0.1.0 路径为：
@@ -85,7 +85,7 @@ test -L "$HOME/.agents/skills/deslop"
 readlink "$HOME/.agents/skills/deslop"
 ```
 
-只有当输出确认它确实是 v0.1.0 的符号链接，并且指向预期的 `~/.local/share/deslop-GPT/skill/deslop` 时，才删除链接本身，然后为 v0.3.5 重新创建链接：
+只有当输出确认它确实是 v0.1.0 的符号链接，并且指向预期的 `~/.local/share/deslop-GPT/skill/deslop` 时，才删除链接本身，然后为 v0.4.0 重新创建链接：
 
 ```bash
 unlink "$HOME/.agents/skills/deslop"
@@ -97,7 +97,7 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" \
 
 ### 开发分支
 
-[`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) 可能包含尚未发布的改动。只有明确想使用开发版时才选择它；如果需要稳定复现，请使用带 v0.3.5 标签的地址。
+[`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) 可能包含尚未发布的改动。只有明确想使用开发版时才选择它；如果需要稳定复现，请使用带 v0.4.0 标签的地址。
 
 独立版 Skill 的目录也随仓库版本变化：v0.1.0 位于 `skill/deslop/`，从 v0.2.0 开始则统一使用 `skills/deslop/`。
 
@@ -105,7 +105,7 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" \
 
 Claude Code 的 Plugin 配置由 [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) 定义，[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) 则提供从 GitHub 安装所需的插件市场信息。这些文件只供 Claude Code 使用，不能替代 Codex 加载独立 Skill 的方式。
 
-v0.3.5 继续使用带版本标签的独立 Skill 作为 Codex 发布方式。OpenAI 当前文档也支持通过 Plugin 分发 Skill，但本仓库尚未提供 Codex Plugin 元数据。早期 Codex CLI 0.149.1 的注册实验只作为历史开发证据保留，不能用来描述当前 Codex 平台的支持情况。
+v0.4.0 继续使用带版本标签的独立 Skill 作为 Codex 发布方式。OpenAI 当前文档也支持通过 Plugin 分发 Skill，但本仓库尚未提供 Codex Plugin 元数据。早期 Codex CLI 0.149.1 的注册实验只作为历史开发证据保留，不能用来描述当前 Codex 平台的支持情况。
 
 ## 调用模式
 
@@ -123,6 +123,9 @@ v0.3.5 继续使用带版本标签的独立 Skill 作为 Codex 发布方式。Op
 | --- | --- |
 | 不带参数 | 对已经确定的范围做只读审计 |
 | `audit` | 明确要求只读审计 |
+| `review` | 只读审查指定改动或模块 |
+| `review apply` | 只在授权范围内执行证据充分的精简，再复审结果 |
+| `gate` | 只读检查能否送审，默认检查当前分支 |
 | `apply` | 修改已经确定的范围内的文件 |
 | `tests` | 重点审查测试是否提供了有效证据，仍为只读 |
 | `tests apply` | 执行以测试为重点的清理，包括证据充分、只会相互自证的测试与代码组 |
@@ -137,6 +140,31 @@ v0.3.5 继续使用带版本标签的独立 Skill 作为 Codex 发布方式。Op
 
 Codex 通过 [`agents/openai.yaml`](../skills/deslop/agents/openai.yaml) 要求用户明确调用这个 Skill；该文件只对 OpenAI 的运行环境生效。Claude Code 读取通用格式的 `SKILL.md`，可能根据其中的描述自动选用该 Skill；但只要没有 `apply`，操作仍然是只读的。需要确保每次都以同样方式调用时，请明确输入 `/deslop` 或 `/deslop:deslop`。
 
+## 代码审查
+
+```text
+$deslop review current branch
+/deslop:deslop review src/puzzle.py tests/test_puzzle.py
+```
+
+如果比较基准不明确，请给出目标分支或版本。[审查](../skills/deslop/references/review.md)会核对项目规范，跟踪一个真实输入如何影响调用方，并检查哪些错误可能逃过测试。每条发现都应说明位置、后果、最小修法和验证方法。复审时可以附上上轮意见，要求逐条核实。
+
+单用 `review` 不改文件。即使明确指定 `review apply`，每处修改也要符合原有的精简规则。例如，破坏公开接口的问题可能必须在送审前修复，但重新设计接口仍超出了精简范围。
+
+## 送审门禁
+
+[门禁](../skills/deslop/references/gate.md)复用代码审查规则，并核对证据是否覆盖准备提交的那一版改动。按实际送审范围选择命令。
+
+| 调用方式 | 结论覆盖的内容 |
+| --- | --- |
+| `$deslop gate commit` | 下一次提交的内容，通常是暂存区。要修改上次提交或使用特殊提交参数时，请明确说明。 |
+| `$deslop gate mr` | 从源分支和目标分支的合并基点到源分支最新提交的完整差异，也适用于 PR。比较对象不明确时，请提供双方版本。 |
+| `$deslop gate current branch` | 当前分支相对合入目标的改动，加上准备一起提交的本地修改，包括未跟踪文件。 |
+
+**PASS** 只对受审版本有效。**BLOCKED** 表示存在明确的阻塞问题或必跑检查失败。已证实没有独立用途的新增冗余也会被拦截。**INCOMPLETE** 表示尚未确认有阻塞问题，但差异为空或缺少必要证据。后两种结论都应暂停送审。改动后需重新检查。
+
+即使带上 `apply`，门禁也始终只读。它不会安装 Git 钩子、提交、推送或创建 MR/PR。需要精简时请单独调用清理模式。
+
 ## 如何确定操作范围
 
 ### 指定路径
@@ -147,7 +175,7 @@ Codex 通过 [`agents/openai.yaml`](../skills/deslop/agents/openai.yaml) 要求�
 $deslop src/reporting.py tests/test_reporting.py audit
 ```
 
-为了判断证据是否独立，Agent 可以查看最低限度的调用方、约定、历史记录和测试。进入 `apply` 模式后，修改仍限于指定路径；只有在必须同步调整相邻文件中的一小处约定时才可例外。
+Agent 可以查阅相关调用方、约定、历史记录和测试。指定路径后，`apply` 和 `review apply` 都只修改这些路径内的文件，范围外的必要改动会在结果中说明。
 
 ### 当前工作
 

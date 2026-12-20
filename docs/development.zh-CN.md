@@ -94,6 +94,10 @@ claude plugin validate . --strict
 
 不要只为了检查文档展示效果就引入一套庞大的 Markdown 工具；有针对性的本地链接检查已经足够。
 
+## 编写公开审查样例
+
+给[审查指南](../skills/deslop/references/review.md)增加样例时，先提炼读者需要学会的判断，再虚构新的场景、输入、调用关系和反例。只替换项目名仍可能保留可辨认的事件经过。检查全部差异和新增文件，排查独特标识、路径、链接、数值和复制的日志。明确标注虚构样例，与实测证据分开。
+
 ## 贡献证据
 
 最有价值的评测案例应当具备：
@@ -113,7 +117,7 @@ claude plugin validate . --strict
 
 ## 发布就绪条件
 
-项目从 v0.1.0 起按语义化版本发布。`0.x` 版本已经可以使用，但仍在持续演进。带附注的 Git 标签一经发布便不再移动，用来唯一标识一个发布版本。发布 manifest 中的版本号必须与 Git 标签一致，只是不带开头的 `v`；0.3.5 manifest 对应标签 `v0.3.5`。Claude Code 以 manifest 版本号判断更新，所以每次修改 Plugin 内容都必须提升版本号，并把 marketplace pin 移到新发布。在给发布提交打标签之前，就要把 marketplace 源写成显式的 `url` 加 `ref` 形式；`github` 简写会继承用户本地的 Git 传输方式。标签创建后，`main` 上的目录可以再加入该发布的精确提交 SHA，而不修改标签中的 Plugin payload。基准评测自身的修订标签与项目发布版本彼此独立。
+项目从 v0.1.0 起按语义化版本发布。`0.x` 版本已经可以使用，但仍在持续演进。带附注的 Git 标签一经发布便不再移动，用来唯一标识一个发布版本。发布 manifest 中的版本号必须与 Git 标签一致，只是不带开头的 `v`；0.4.0 manifest 对应标签 `v0.4.0`。Claude Code 以 manifest 版本号判断更新，所以每次修改 Plugin 内容都必须提升版本号，并把 marketplace pin 移到新发布。在给发布提交打标签之前，就要把 marketplace 源写成显式的 `url` 加 `ref` 形式；`github` 简写会继承用户本地的 Git 传输方式。标签创建后，`main` 上的目录可以再加入该发布的精确提交 SHA，而不修改标签中的 Plugin payload。基准评测自身的修订标签与项目发布版本彼此独立。
 
 在面向公众的发布提交之前：
 
@@ -130,9 +134,9 @@ claude plugin validate . --strict
 
 统一使用的 [`skills/deslop/`](../skills/deslop/) 目录遵循通用标准，各运行平台加载的都是完全相同的内容。Codex 可以从 `.agents/skills` 把它加载为独立 Skill；Claude Code 可以从 `.claude/skills` 加载同一目录，也可以通过本仓库的 Claude Plugin 加载。OpenAI 专用的 [`agents/openai.yaml`](../skills/deslop/agents/openai.yaml) 负责 Codex 界面元数据，并要求用户明确调用该 Skill；Claude Code 会忽略这个文件。
 
-Claude Code 的发布配置位于 [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) 和 [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)。仓库根目录就是 Plugin 根目录，因此 Claude 会按默认规则扫描 `skills/<name>/SKILL.md`，并提供标准的命名空间命令 `/deslop:deslop`。0.3.5 manifest 与 marketplace 的明确 HTTPS Git source 对应固定标签 `v0.3.5`。标签存在后，`main` 目录可额外固定到其精确提交 SHA。0.3.3 补充清理判断示例，并将开发语料整理为 draft4；离线检查通过不等于模型效果提升。
+Claude Code 的发布配置位于 [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) 和 [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json)。仓库根目录就是 Plugin 根目录，因此 Claude 会按默认规则扫描 `skills/<name>/SKILL.md`，并提供标准的命名空间命令 `/deslop:deslop`。0.4.0 manifest 与 marketplace 的明确 HTTPS Git source 对应固定标签 `v0.4.0`。标签存在后，`main` 目录可额外固定到其精确提交 SHA。0.3.3 补充清理判断示例，并将开发语料整理为 draft4；离线检查通过不等于模型效果提升。
 
-v0.3.5 不包含 Codex Plugin 打包。在早期 Codex CLI 0.149.1 实验中，Plugin Creator 接受了一份配置 `skills: "./skills/"` 的临时纯 Skills manifest；本地发现、安装和缓存创建也成功，但新的 app-server 没有注册缓存中的 `deslop` Skill。OpenAI 当前的 [Codex Skills 文档](https://developers.openai.com/codex/skills/)已经支持通过 Plugin 分发 Skill，因此旧结果只描述当时测试的宿主，不能视为当前平台限制。若要加入 Codex Plugin，需要针对当前宿主另行验证并作为独立发布变更处理；Claude 专用的 `.claude-plugin/` 元数据不能替代它。
+v0.4.0 不包含 Codex Plugin 打包。在早期 Codex CLI 0.149.1 实验中，Plugin Creator 接受了一份配置 `skills: "./skills/"` 的临时纯 Skills manifest；本地发现、安装和缓存创建也成功，但新的 app-server 没有注册缓存中的 `deslop` Skill。OpenAI 当前的 [Codex Skills 文档](https://developers.openai.com/codex/skills/)已经支持通过 Plugin 分发 Skill，因此旧结果只描述当时测试的宿主，不能视为当前平台限制。若要加入 Codex Plugin，需要针对当前宿主另行验证并作为独立发布变更处理；Claude 专用的 `.claude-plugin/` 元数据不能替代它。
 
 ## 0.3.4 补充验证
 

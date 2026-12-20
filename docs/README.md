@@ -6,6 +6,7 @@ Choose the shortest path that matches what you want to do:
 
 | Goal | Start here |
 | --- | --- |
+| Learn about code review and submission checks | [v0.4.0 release notes](0.4.0.md) |
 | Install and use `deslop` safely | [Getting Started](getting-started.md) |
 | Understand why a cleanup is accepted or preserved | [Design](design.md) |
 | Inspect the focused development evidence | [Evaluation](evaluation.md) |

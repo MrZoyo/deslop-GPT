@@ -1,6 +1,6 @@
 interface:
   display_name: "Deslop"
-  short_description: "Audit accumulated test, verification, and fallback bloat"
+  short_description: "Audit bloat, review code or gate a proposed change"
   default_prompt: "Use $deslop to audit accumulated test bloat, verification theater, and defensive/fallback machinery before applying a subtractive cleanup."
 
 policy:

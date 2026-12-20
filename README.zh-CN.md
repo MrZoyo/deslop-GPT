@@ -5,13 +5,13 @@
 <h1 align="center">deslop</h1>
 
 <p align="center">
-  <strong>专为 Agent 维护的代码库设计，优先做减法的 Agent Skill</strong>
+  <strong>面向 Agent 维护的代码库，提供代码审查、送审检查和精简</strong>
 </p>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
 
 <p align="center">
-  以证据为依据，清除层层堆积的机制，同时保留真正需要的行为。
+  看清这次改了什么，再用证据判断哪些代码可以删。
 </p>
 
 <p align="center">
@@ -22,13 +22,21 @@
   <a href="evals/real-world/cluster-gpu-monitor/README.zh-CN.md"><img src="https://img.shields.io/badge/field%20trial-manually%20adjudicated-8250df.svg?style=flat-square" alt="经人工复核的真实项目试用"></a>
 </p>
 
-`deslop` 用来审计代码库；用户明确授权后，它还可以清理由编程 Agent 在多轮实现和修正中积累的复杂代码。反复迭代常会留下彼此重叠的回归测试、由同一套逻辑产出结果再自行验证的检查，以及不按现行约定处理错误、反而把错误藏起来的回退层。
+`deslop` 帮你审查代码改动、判断能否送审，并在明确授权后精简多轮开发中积累的冗余。默认只读。
 
-它做的是不改变必要行为的代码减法，不是美化源码。`deslop` 不是格式化工具，不负责把代码改得“更像人写的”，不追求测试越少越好，也不主张一律删除防御性代码，更不会自行取得仓库编辑权限。它会沿着每条理由追查独立证据；只要某项行为仍有明确约定，或证据尚不足以判断，就会选择保留。
+## 选择模式
 
-> **要精简的是测试，不是程序支持的行为。**
+| 目标 | Codex 示例 | 结果 |
+| --- | --- | --- |
+| 找出可精简的代码 | `$deslop audit` | 列出候选项、证据和应保留的行为 |
+| 审查改动 | `$deslop review current branch` | 按影响列出问题、最小修法和验证方法 |
+| 检查下一次提交 | `$deslop gate commit` | 检查暂存内容，排除尚未暂存的修复 |
+| 检查整份 MR 或 PR | `$deslop gate mr` | 从实际合并基点审到源分支最新提交 |
+| 检查分支和本地工作 | `$deslop gate current branch` | 包含准备一起提交的本地修改和未跟踪文件 |
 
-## 目标对象
+[v0.4.0 发布说明](docs/0.4.0.zh-CN.md) · [安装与升级](docs/getting-started.zh-CN.md) · [下载独立版 Skill](https://github.com/MrZoyo/deslop-GPT/releases/download/v0.4.0/deslop-skill-v0.4.0.zip)
+
+## 精简目标
 
 以下比例表示设计上的处理优先级，不代表这些问题在真实项目中的出现频率。
 
@@ -54,25 +62,25 @@
 
 ## 快速开始
 
-### Codex：安装独立版 Skill（v0.3.5）
+### Codex：安装独立版 Skill（v0.4.0）
 
 把下面的 GitHub Skill 地址交给内置安装器：
 
 ```text
 $skill-installer
 请从以下地址安装 Skill：
-https://github.com/MrZoyo/deslop-GPT/tree/v0.3.5/skills/deslop
+https://github.com/MrZoyo/deslop-GPT/tree/v0.4.0/skills/deslop
 ```
 
 如果希望直接检查本地源码，可以把 Skill 运行目录链接到 Codex 官方文档规定的用户级 Skill 目录：
 
 ```bash
-git clone --branch v0.3.5 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
+git clone --branch v0.4.0 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
 mkdir -p "$HOME/.agents/skills"
 ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.agents/skills/deslop"
 ```
 
-安装后请确认所选 Skill 路径指向预期版本，发现检查见[入门指南](docs/getting-started.zh-CN.md)。带 v0.3.5 标签的地址固定指向当前发布的独立版 Skill；[`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) 是开发分支，可能包含尚未发布的内容。
+安装后请确认所选 Skill 路径指向预期版本，发现检查见[入门指南](docs/getting-started.zh-CN.md)。带 v0.4.0 标签的地址固定指向当前发布的独立版 Skill；[`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) 是开发分支，可能包含尚未发布的内容。
 
 ### Claude Code：从 GitHub 安装 Plugin
 
@@ -83,7 +91,7 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.agents/skills/deslop
 /plugin install deslop@deslop
 ```
 
-Plugin 的标准命令是 `/deslop:deslop`。v0.3.5 目录通过明确的 HTTPS Git source 固定到发布标签。本地源码仓库可用 `claude --plugin-dir .` 加载。[0.3.5 发布说明](docs/0.3.5.zh-CN.md) 说明怎样判断精简后的测试还能发现哪些错误。
+Plugin 的标准命令是 `/deslop:deslop`。v0.4.0 目录通过明确的 HTTPS Git source 固定到发布标签。本地源码仓库可用 `claude --plugin-dir .` 加载。
 
 ### 一份本地源码，同时供两个平台加载
 
@@ -115,6 +123,8 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.claude/skills/deslop
 | --- | --- |
 | 不带参数 | 对已经确定的范围做只读审计 |
 | `audit` | 明确要求只读审计 |
+| `review` | 按项目规范和行为约定只读审查代码 |
+| `gate` | 只读检查待提交内容、整份 MR/PR 或当前分支，给出门禁结论 |
 | `apply` | 在既定范围内执行已经审查过的清理 |
 | `tests apply` | 优先精简冗余测试，以及只会相互自证的测试与代码组 |
 | `current branch apply` | 以实际合并基点为准，清理当前分支上的工作 |
@@ -122,6 +132,12 @@ ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.claude/skills/deslop
 | `deep apply` | 清理整个仓库，但不重新设计架构 |
 
 只有 `apply` 表示允许编辑。暂存、提交、推送、切换分支、重置和拉取远程内容仍需另行授权。
+
+### 送审前自查
+
+[代码审查](skills/deslop/references/review.md)会沿调用链检查行为、项目规范和测试盲点。`review apply` 仅在指定范围内执行证据充分的精简，再复审结果。
+
+[送审门禁](docs/getting-started.zh-CN.md#送审门禁)复用审查规则，先给出结论。**PASS** 只对受审版本有效。**BLOCKED** 表示存在明确的阻塞问题或必跑检查失败。**INCOMPLETE** 表示差异为空或必要证据不足。改动后需重新检查。`gate` 始终只读，不安装 Git 钩子，也不会提交或推送。
 
 ## 工作流示例
 

@@ -94,6 +94,10 @@ For documentation-only changes:
 
 Do not add a large Markdown framework solely for presentation QA; a focused local link check is sufficient.
 
+## Writing public review examples
+
+For the [review guide](../skills/deslop/references/review.md), start with the decision a reader should learn to make. Invent a different setting, inputs, call path and counterexample. Renaming a project can leave a recognizable sequence of events. Check the full diff, including new files, for distinctive identifiers, paths, links, numbers and copied logs. Label fictional examples clearly and keep them separate from measured evidence.
+
 ## Contributing evidence
 
 The most valuable evaluation contribution has:
@@ -113,7 +117,7 @@ Follow [Field Trials](field-trials.md). Capture the exact public tree with Git-n
 
 ## Release readiness
 
-Public project releases use semantic versioning beginning with v0.1.0. A `0.x` release is usable but still evolving. Annotated Git tags are immutable release identities. A distribution manifest version must match its Git release tag without the leading `v`; the 0.3.5 manifest corresponds to tag `v0.3.5`. Every Plugin-content change must bump the manifest version and move the marketplace pin because Claude Code uses the version as its update key. Write the marketplace source in its explicit `url` plus `ref` form before the release commit is tagged; a `github` shorthand inherits the user's Git transport. After the tag exists, the `main` catalog may add its exact commit SHA without changing the tagged Plugin payload. Benchmark revision tags remain separate from project releases.
+Public project releases use semantic versioning beginning with v0.1.0. A `0.x` release is usable but still evolving. Annotated Git tags are immutable release identities. A distribution manifest version must match its Git release tag without the leading `v`; the 0.4.0 manifest corresponds to tag `v0.4.0`. Every Plugin-content change must bump the manifest version and move the marketplace pin because Claude Code uses the version as its update key. Write the marketplace source in its explicit `url` plus `ref` form before the release commit is tagged; a `github` shorthand inherits the user's Git transport. After the tag exists, the `main` catalog may add its exact commit SHA without changing the tagged Plugin payload. Benchmark revision tags remain separate from project releases.
 
 Before a public-facing release commit:
 
@@ -130,9 +134,9 @@ Do not infer a product version from a benchmark tag or move a published release 
 
 The canonical [`skills/deslop/`](../skills/deslop/) runtime stays standards-compatible and is shared unchanged across hosts. Codex discovers it as a standalone Skill under `.agents/skills`; Claude Code can discover the same directory under `.claude/skills` or through the repository's Claude Plugin. The OpenAI-specific [`agents/openai.yaml`](../skills/deslop/agents/openai.yaml) controls Codex UI metadata and explicit-only invocation and is ignored by Claude Code.
 
-Claude Code packaging is shipped through [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) and [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json). The repository root is the Plugin root, so Claude uses the default `skills/<name>/SKILL.md` scan and exposes the canonical namespaced command `/deslop:deslop`. The 0.3.5 manifest and explicit HTTPS marketplace source target immutable tag `v0.3.5`. After the tag exists, the `main` catalog may also pin its exact commit SHA. The 0.3.3 release added cleanup decision examples and consolidated the development corpus as draft4. The 0.3.4 release added persisted-format boundaries and separate lifecycle cases; offline validation does not establish improved model performance.
+Claude Code packaging is shipped through [`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) and [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json). The repository root is the Plugin root, so Claude uses the default `skills/<name>/SKILL.md` scan and exposes the canonical namespaced command `/deslop:deslop`. The 0.4.0 manifest and explicit HTTPS marketplace source target immutable tag `v0.4.0`. After the tag exists, the `main` catalog may also pin its exact commit SHA. The 0.3.3 release added cleanup decision examples and consolidated the development corpus as draft4. The 0.3.4 release added persisted-format boundaries and separate lifecycle cases; offline validation does not establish improved model performance.
 
-Codex Plugin packaging is not part of v0.3.5. In a historical Codex CLI 0.149.1 experiment, Plugin Creator accepted a temporary Skills-only manifest with `skills: "./skills/"`, and local discovery, installation, and cache creation succeeded, but a fresh app-server did not register the cached `deslop` Skill. Current [OpenAI Codex Skills documentation](https://developers.openai.com/codex/skills/) supports Plugin-distributed Skills, so that old result describes only the tested host; it is not a current platform limitation. Adding Codex Plugin packaging requires current-host validation and its own release change. The Claude-specific `.claude-plugin/` metadata does not substitute for it.
+Codex Plugin packaging is not part of v0.4.0. In a historical Codex CLI 0.149.1 experiment, Plugin Creator accepted a temporary Skills-only manifest with `skills: "./skills/"`, and local discovery, installation, and cache creation succeeded, but a fresh app-server did not register the cached `deslop` Skill. Current [OpenAI Codex Skills documentation](https://developers.openai.com/codex/skills/) supports Plugin-distributed Skills, so that old result describes only the tested host; it is not a current platform limitation. Adding Codex Plugin packaging requires current-host validation and its own release change. The Claude-specific `.claude-plugin/` metadata does not substitute for it.
 
 ## Additional 0.3.4 validation
 

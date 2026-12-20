@@ -5,13 +5,13 @@
 <h1 align="center">deslop</h1>
 
 <p align="center">
-  <strong>A deletion-first Agent Skill for agent-maintained codebases</strong>
+  <strong>Code review, submission checks and cleanup for agent-maintained codebases</strong>
 </p>
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  Evidence-backed cleanup that reduces accumulated machinery while preserving real behavior.
+  Review the exact change. Simplify only what the evidence supports.
 </p>
 
 <p align="center">
@@ -22,13 +22,21 @@
   <a href="evals/real-world/cluster-gpu-monitor/README.md"><img src="https://img.shields.io/badge/field%20trial-manually%20adjudicated-8250df.svg?style=flat-square" alt="Manually adjudicated field trial"></a>
 </p>
 
-`deslop` audits and, when explicitly authorized, removes complexity accumulated through repeated coding-agent implementation and correction cycles. Those cycles often leave overlapping regression tests, producer-verifies-producer checks, and fallback layers that hide failures instead of handling a current contract.
+`deslop` reviews code changes, checks whether a proposed submission is ready and, with explicit permission, removes complexity accumulated over repeated development cycles. It starts read-only.
 
-This is semantic subtraction, not source beautification. `deslop` is not a formatter, style humanizer, test-count minimizer, blanket ban on defensive code, or automatic permission to edit a repository. It follows justification chains to independent evidence and preserves behavior whose contract remains real or uncertain.
+## Choose a mode
 
-> **Reduce test surface, not behavior surface.**
+| Goal | Codex example | What you get |
+| --- | --- | --- |
+| Find cleanup candidates | `$deslop audit` | Evidence for removals and behavior to preserve |
+| Review changes | `$deslop review current branch` | Findings by impact, minimal remedies and verification steps |
+| Check the next commit | `$deslop gate commit` | A verdict on staged content, excluding unstaged fixes |
+| Check a full MR or PR | `$deslop gate mr` | A review from the actual merge base through the source tip |
+| Check the branch and pending work | `$deslop gate current branch` | A verdict including intended local edits and untracked files |
 
-## What it targets
+[v0.4.0 release notes](docs/0.4.0.md) · [Install or upgrade](docs/getting-started.md) · [Download the standalone Skill](https://github.com/MrZoyo/deslop-GPT/releases/download/v0.4.0/deslop-skill-v0.4.0.zip)
+
+## Cleanup priorities
 
 The percentages below are design priorities, not measured prevalence.
 
@@ -54,25 +62,25 @@ Resemblance to a smell is a lead, not a verdict. Security and trust boundaries, 
 
 ## Quick Start
 
-### Codex: install v0.3.5 as a standalone Skill
+### Codex: install v0.4.0 as a standalone Skill
 
 Invoke the bundled installer with this GitHub Skill URL:
 
 ```text
 $skill-installer
 Install the Skill from:
-https://github.com/MrZoyo/deslop-GPT/tree/v0.3.5/skills/deslop
+https://github.com/MrZoyo/deslop-GPT/tree/v0.4.0/skills/deslop
 ```
 
 For a reviewable local checkout, symlink the runtime directory into Codex's canonical user Skill location:
 
 ```bash
-git clone --branch v0.3.5 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
+git clone --branch v0.4.0 --depth 1 https://github.com/MrZoyo/deslop-GPT.git "$HOME/.local/share/deslop-GPT"
 mkdir -p "$HOME/.agents/skills"
 ln -s "$HOME/.local/share/deslop-GPT/skills/deslop" "$HOME/.agents/skills/deslop"
 ```
 
-After installation, confirm that the selected Skill path points to the intended release; see the discovery checks in [Getting Started](docs/getting-started.md). The tagged v0.3.5 path is the current released, pinned standalone Skill; [`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) is the development branch and may contain unreleased changes.
+After installation, confirm that the selected Skill path points to the intended release; see the discovery checks in [Getting Started](docs/getting-started.md). The tagged v0.4.0 path is the current released, pinned standalone Skill; [`main`](https://github.com/MrZoyo/deslop-GPT/tree/main/skills/deslop) is the development branch and may contain unreleased changes.
 
 ### Claude Code: install the Plugin from GitHub
 
@@ -83,7 +91,7 @@ Inside Claude Code, add this repository as a marketplace and install the Plugin:
 /plugin install deslop@deslop
 ```
 
-The canonical Plugin command is `/deslop:deslop`. The v0.3.5 catalog uses an explicit HTTPS Git source pinned to the release tag. For a local checkout, run `claude --plugin-dir .` from the repository root. [0.3.5 release notes](docs/0.3.5.md) explain how to check what a smaller test suite still detects.
+The canonical Plugin command is `/deslop:deslop`. The v0.4.0 catalog uses an explicit HTTPS Git source pinned to the release tag. For a local checkout, run `claude --plugin-dir .` from the repository root.
 
 ### One checkout, standalone discovery on both hosts
 
@@ -115,6 +123,8 @@ Append the same mode and scope arguments to the command name for each host:
 | --- | --- |
 | none | Read-only audit of the established scope |
 | `audit` | Explicit read-only audit |
+| `review` | Read-only code review against project conventions and behavioral contracts |
+| `gate` | Read-only verdict on a proposed commit, MR/PR or current branch |
 | `apply` | Apply reviewed cleanup within scope |
 | `tests apply` | Prioritize test signal and mutual-support test/code clusters |
 | `current branch apply` | Clean current work relative to its actual merge base |
@@ -122,6 +132,12 @@ Append the same mode and scope arguments to the command name for each host:
 | `deep apply` | Repository-wide cleanup without redesign |
 
 Only `apply` authorizes edits. Staging, commits, pushes, branch changes, resets, and fetching still require separate permission.
+
+### Review a change or check readiness
+
+[Code review](skills/deslop/references/review.md) follows the call path and checks behavior, project conventions and gaps in test coverage. `review apply` performs only evidence-backed cleanup in scope, then reviews the result.
+
+The [submission gate](docs/getting-started.md#submission-gate) runs the same review and leads with a verdict. **PASS** covers only the reviewed snapshot. **BLOCKED** identifies a confirmed blocker or a failed mandatory check. **INCOMPLETE** signals an empty diff or missing evidence. Recheck after changes. `gate` is always read-only and never installs hooks, commits or pushes.
 
 ## Example workflow
 

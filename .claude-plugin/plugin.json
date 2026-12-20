@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "deslop",
   "displayName": "deslop",
-  "version": "0.3.5",
-  "description": "Test-first, evidence-backed cleanup for accumulated test, verification, and fallback bloat.",
+  "version": "0.4.0",
+  "description": "Audit and simplify accumulated code, review changes and check a Git snapshot before submission.",
   "author": {
     "name": "MrZoyo",
     "url": "https://github.com/MrZoyo"
@@ -14,6 +14,7 @@
   "keywords": [
     "agent-skill",
     "code-cleanup",
-    "test-maintenance"
+    "test-maintenance",
+    "code-review"
   ]
 }
