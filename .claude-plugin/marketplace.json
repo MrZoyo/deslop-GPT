@@ -12,7 +12,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/MrZoyo/deslop-GPT.git",
-        "ref": "v0.4.0"
+        "ref": "v0.4.0",
+        "sha": "aa2b0eb4c67886f258f3813647eed38d973cf1ae"
       },
       "description": "Audit and simplify accumulated code, review changes and check a Git snapshot before submission."
     }
